@@ -1,23 +1,12 @@
-local light_colors = require("onenord.colors.onenordlight")
-local dark_colors = require("onenord.colors.onenord")
+local colors = require("onenord.colors.onenordlight")
 local util = require("onenord.util")
 
 local function get_theme()
-  local theme = require("onenord.config").options.theme
-
-  -- if style is set, it takes priority
-  -- otherwise, use vim.o.background
-  if not theme then
-    theme = vim.o.background
-  end
-
-  return theme
+  return "dark"
 end
 
 local function load()
-  local theme = get_theme()
-
-  local base_colors = theme == "light" and light_colors or dark_colors
+  local base_colors = colors
   return util.deep_extend_by_theme(base_colors, require("onenord.config").options.custom_colors)
 end
 
